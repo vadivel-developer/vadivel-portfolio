@@ -2,13 +2,16 @@ import { NextResponse } from "next/server";
 import { google } from "googleapis";
 
 export const runtime = "nodejs";
+const CONTACT_WINDOW_MS=10*60*1000;
+const contactHits=new Map<string,number[]>();
+function contactLimited(key:string,max:number){const now=Date.now(),records=(contactHits.get(key)??[]).filter(t=>now-t<CONTACT_WINDOW_MS);if(records.length>=max)return true;records.push(now);contactHits.set(key,records);if(contactHits.size>1000){for(const [k,v] of contactHits)if(v.every(t=>now-t>=CONTACT_WINDOW_MS))contactHits.delete(k)}return false}
 
 function isValidEmail(email: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
 function isValidMobile(mobile: string) {
-  return /^[0-9+\-\s()]{10,15}$/.test(mobile);
+  return /^[0-9+\-\s()]{10,24}$/.test(mobile) && /^\d{10,15}$/.test(mobile.replace(/\D/g, ""));
 }
 
 function escapeHtml(value: string) {
@@ -48,14 +51,13 @@ function createEmailMessage({
   const message = [
     `From: "Vadivel Portfolio" <${from}>`,
     `To: ${to}`,
-    replyTo ? `Reply-To: ${replyTo}` : "",
+    ...(replyTo ? [`Reply-To: ${replyTo}`] : []),
     `Subject: ${encodeSubject(subject)}`,
     "MIME-Version: 1.0",
     "Content-Type: text/html; charset=utf-8",
     "",
     html,
   ]
-    .filter(Boolean)
     .join("\r\n");
 
   return createBase64Url(message);
@@ -242,21 +244,24 @@ async function sendGmailEmail({
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
+    if(Number(request.headers.get("content-length")||0)>20000)return NextResponse.json({error:"Message is too long."},{status:413});
+    const body = await request.json().catch(() => null);
+    if (!body || typeof body !== "object" || Array.isArray(body)) return NextResponse.json({error:"Invalid form submission."},{status:400});
 
+    if(body.website || ["name","email","mobile","message"].some(k=>typeof body[k]!=="string"))return NextResponse.json({error:"Invalid form submission."},{status:400});
     const name = String(body.name || "").trim();
     const email = String(body.email || "").trim();
     const mobile = String(body.mobile || "").trim();
     const message = String(body.message || "").trim();
 
-    if (name.length < 3) {
+    if (name.length < 3 || name.length > 100) {
       return NextResponse.json(
         { error: "Please enter a valid name." },
         { status: 400 }
       );
     }
 
-    if (!isValidEmail(email)) {
+    if (email.length > 254 || !isValidEmail(email)) {
       return NextResponse.json(
         { error: "Please enter a valid email address." },
         { status: 400 }
@@ -270,9 +275,9 @@ export async function POST(request: Request) {
       );
     }
 
-    if (message.length < 3) {
+    if (message.length < 3 || message.length > 4000) {
       return NextResponse.json(
-        { error: "Please enter a message with at least 3 characters." },
+        { error: "Please enter a message between 3 and 4000 characters." },
         { status: 400 }
       );
     }
@@ -282,9 +287,11 @@ export async function POST(request: Request) {
       process.env.GMAIL_SENDER_EMAIL?.trim();
 
     if (!receiverEmail) {
-      throw new Error("Missing CONTACT_RECEIVER_EMAIL or GMAIL_SENDER_EMAIL");
+      return NextResponse.json({error:"The contact form is temporarily unavailable. Please use the email link above."},{status:503});
     }
 
+    const ip=request.headers.get("cf-connecting-ip")||request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()||"local";
+    if(contactLimited("ip:"+ip,5)||contactLimited("email:"+email.toLowerCase(),3))return NextResponse.json({error:"Please wait before sending another message."},{status:429});
     await sendGmailEmail({
       to: receiverEmail,
       replyTo: email,
@@ -297,28 +304,23 @@ export async function POST(request: Request) {
       }),
     });
 
-    await sendGmailEmail({
+    try { await sendGmailEmail({
       to: email,
       replyTo: receiverEmail,
       subject: "Thank you for contacting Vadivel Portfolio",
       html: userThankYouTemplate({ name }),
-    });
+    }); } catch { console.warn("Contact enquiry delivered; visitor confirmation could not be sent."); }
 
     return NextResponse.json({
       success: true,
       message: "Message sent successfully. I will contact you soon.",
     });
   } catch (error) {
-    console.error("Contact form Gmail API error:", error);
-
-    const errorMessage =
-      error instanceof Error ? error.message : "Unknown Gmail API error";
+    console.error("Contact form email delivery failed.");
 
     return NextResponse.json(
       {
         error: "Unable to send message. Please try again later.",
-        details:
-          process.env.NODE_ENV === "development" ? errorMessage : undefined,
       },
       { status: 500 }
     );

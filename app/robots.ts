@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const siteUrl = "https://vadivel-portfolio.vercel.app";
+import { siteUrl } from "./data/portfolio";
 
 export default function robots(): MetadataRoute.Robots {
   return {

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import "./studio.css";
+import "./cosmos.css";
 import ThemeProvider from "./components/ThemeProvider";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -17,7 +19,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
- metadataBase: new URL("https://vadivel-portfolio.vercel.app/"),
+ metadataBase: new URL(siteUrl),
   title: {
     default: "Vadivel T | WordPress & HubSpot Developer",
     template: "%s | Vadivel T",
@@ -86,7 +88,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
       <body className={`${inter.variable}`}>
         <noscript>
           <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>

@@ -170,7 +170,7 @@ export default async function ProjectDetailPage({
                                     className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-4 py-4 text-sm font-semibold text-[var(--accent)] transition hover:bg-[var(--accent-soft)] md:odd:border-r"
                                   >
                                     <span className="break-all">{url}</span>
-                                    <Icon name="fa-solid fa-arrow-up-right-from-square" className="shrink-0 text-xs" />
+                                    <Icon name="fa-solid fa-arrow-right" className="shrink-0 text-xs" />
                                   </a>
                                 );
                               })}
@@ -219,7 +219,7 @@ export default async function ProjectDetailPage({
                             className="mt-2 inline-flex items-center gap-2 break-all text-sm font-semibold text-[var(--accent)]"
                           >
                             {section.siteUrl}
-                            <Icon name="fa-solid fa-arrow-up-right-from-square" className="text-xs" />
+                            <Icon name="fa-solid fa-arrow-right" className="text-xs" />
                           </a>
                         </div>
                       )}

@@ -28,10 +28,10 @@ export default function ContactFormClient() {
   }, []);
 
   const isValid =
-    values.name.trim().length >= 3 &&
+    values.name.trim().length >= 3 && values.name.trim().length <= 100 &&
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim()) &&
-    /^[0-9+\-\s()]{10,15}$/.test(values.mobile.trim()) &&
-    values.message.trim().length >= 3;
+    /^[0-9+\-\s()]{10,24}$/.test(values.mobile.trim()) && /^\d{10,15}$/.test(values.mobile.replace(/\D/g,"")) &&
+    values.message.trim().length >= 3 && values.message.trim().length <= 4000;
 
   function handleChange(
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -68,6 +68,7 @@ export default function ContactFormClient() {
           email: values.email.trim(),
           mobile: values.mobile.trim(),
           message: values.message.trim(),
+          website: String(new FormData(event.currentTarget).get("website")||""),
         }),
       });
 
@@ -116,21 +117,19 @@ export default function ContactFormClient() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="p-0"
+      className="portfolio-contact-form p-0" aria-label="Portfolio contact form"
       noValidate
       suppressHydrationWarning
     >
-      <div className="grid gap-5">
+      <input name="website" type="text" hidden tabIndex={-1} autoComplete="off" aria-hidden="true"/><div className="grid gap-5">
         <div>
-          <label className="mb-2 block text-sm font-semibold text-[var(--heading)]">
-            Name
-          </label>
+          <label htmlFor="contact-name" className="mb-2 block text-sm font-semibold text-[var(--heading)]">Name <span aria-hidden="true">*</span></label>
 
           <input
-            name="name"
+            id="contact-name" name="name" required maxLength={100}
             value={values.name}
             onChange={handleChange}
-            autoComplete="off"
+            autoComplete="name"
             suppressHydrationWarning
             className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm text-[var(--text)] outline-none transition focus:border-[var(--accent)]"
             placeholder="Your name"
@@ -138,16 +137,14 @@ export default function ContactFormClient() {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-semibold text-[var(--heading)]">
-            Email
-          </label>
+          <label htmlFor="contact-email" className="mb-2 block text-sm font-semibold text-[var(--heading)]">Email <span aria-hidden="true">*</span></label>
 
           <input
-            name="email"
+            id="contact-email" name="email" required maxLength={254}
             type="email"
             value={values.email}
             onChange={handleChange}
-            autoComplete="off"
+            autoComplete="email"
             suppressHydrationWarning
             className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm text-[var(--text)] outline-none transition focus:border-[var(--accent)]"
             placeholder="your@email.com"
@@ -155,29 +152,25 @@ export default function ContactFormClient() {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-semibold text-[var(--heading)]">
-            Mobile Number
-          </label>
+          <label htmlFor="contact-mobile" className="mb-2 block text-sm font-semibold text-[var(--heading)]">Mobile Number <span aria-hidden="true">*</span></label>
 
           <input
-            name="mobile"
+            id="contact-mobile" name="mobile" required maxLength={24}
             type="tel"
             value={values.mobile}
             onChange={handleChange}
-            autoComplete="off"
+            autoComplete="tel"
             suppressHydrationWarning
             className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm text-[var(--text)] outline-none transition focus:border-[var(--accent)]"
-            placeholder="+91 93636 37726"
+            placeholder="Your phone number"
           />
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-semibold text-[var(--heading)]">
-            Message
-          </label>
+          <label htmlFor="contact-message" className="mb-2 block text-sm font-semibold text-[var(--heading)]">Message <span aria-hidden="true">*</span></label>
 
           <textarea
-            name="message"
+            id="contact-message" name="message" required maxLength={4000}
             value={values.message}
             onChange={handleChange}
             rows={5}
@@ -190,7 +183,7 @@ export default function ContactFormClient() {
 
         <button
           type="submit"
-          disabled={!isValid || isSubmitting}
+          disabled={isSubmitting}
           suppressHydrationWarning
           className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--button)] px-6 py-3 text-sm font-semibold text-[var(--button-text)] transition hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-50"
         >
@@ -198,17 +191,7 @@ export default function ContactFormClient() {
           {isSubmitting ? "Sending..." : "Send Message"}
         </button>
 
-        {status && (
-          <p
-            className={`text-sm font-semibold ${
-              status.includes("success") || status.includes("successfully")
-                ? "text-green-600"
-                : "text-red-500"
-            }`}
-          >
-            {status}
-          </p>
-        )}
+        <p role="status" aria-live="polite" aria-atomic="true" className={"contact-form-status "+(status.includes("success")?"contact-status-success":status==="Sending message..."?"contact-status-progress":"contact-status-error")}>{status}</p>
       </div>
     </form>
   );

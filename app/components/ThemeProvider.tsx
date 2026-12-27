@@ -17,7 +17,7 @@ export const themeOptions: { label: string; value: ThemeName; color: string }[] 
 export default function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const savedTheme = localStorage.getItem("portfolio-theme") as ThemeName | null;
-    const selectedTheme = savedTheme || "light";
+    const selectedTheme = savedTheme || "dark";
     document.documentElement.setAttribute("data-theme", selectedTheme);
   }, []);
 
@@ -25,13 +25,13 @@ export default function ThemeProvider({ children }: { children: ReactNode }) {
 }
 
 export function ThemeIconSelector({ up = false }: { up?: boolean }) {
-  const [theme, setTheme] = useState<ThemeName>("light");
+  const [theme, setTheme] = useState<ThemeName>("dark");
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("portfolio-theme") as ThemeName | null;
-    const selectedTheme = savedTheme || "light";
+    const selectedTheme = savedTheme || "dark";
 
     setTheme(selectedTheme);
     document.documentElement.setAttribute("data-theme", selectedTheme);

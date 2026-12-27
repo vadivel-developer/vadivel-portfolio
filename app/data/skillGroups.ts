@@ -28,6 +28,21 @@ export const skillGroups = [
     items: ["Claude CLI", "HubSpot MCP", "MCP Servers", "RAG", "Embeddings", "Vector Databases", "LLM Integration", "Python", "FastAPI", "ChatGPT", "Claude", "n8n Automation", "Playwright MCP", "Selenium MCP", "MCP Inspector"],
   },
   {
+    key: "ai-agents",
+    file: "agent_workflows.py",
+    icon: "fa-solid fa-diagram-project",
+    title: "AI Agent Development",
+    items: ["Agent Workflows", "Tool Calling", "Multi-Agent Orchestration", "Prompt Engineering", "MCP Integration", "Human-in-the-Loop Review", "Workflow Automation", "AI-Assisted Testing"],
+  },
+  {
+    key: "ai-assistants",
+    file: "ai_tools.ts",
+    icon: "fa-solid fa-wand-magic-sparkles",
+    title: "AI Coding & Productivity Tools",
+    items: ["ChatGPT", "OpenAI", "OpenAI Codex", "Claude", "Claude Code", "DeepSeek", "Skywork", "Muse AI", "Skydive", "Google AI Studio", "AI-Assisted Development"],
+  },
+
+  {
     key: "seo",
     file: "seo_analytics.json",
     icon: "fa-solid fa-chart-line",

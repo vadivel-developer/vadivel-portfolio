@@ -17,8 +17,8 @@ const channels = [
 export default function ContactSection() {
   return (
     <Reveal>
-      <div className="grid overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--card)] shadow-xl lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="contact-panel relative p-7 text-[var(--button-text)] md:p-10">
+      <div className="contact-layout grid overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--card)] shadow-xl lg:grid-cols-[0.95fr_1.05fr]">
+        <div className="contact-panel relative min-w-0 p-7 text-[var(--button-text)] md:p-10">
           <p className="relative inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-[12px]">
             <span className="pulse-dot" /> Open to new projects
           </p>
@@ -40,9 +40,9 @@ export default function ContactSection() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-[11px] uppercase tracking-[0.16em] opacity-60">{c.label}</span>
-                    <span className="block truncate text-[14.5px]">{c.value}</span>
+                    <span className="block break-words text-[14.5px]">{c.value}</span>
                   </span>
-                  <Icon name="fa-solid fa-arrow-up-right-from-square" className="text-[11px] opacity-50 transition-opacity group-hover:opacity-100" />
+                  <Icon name="fa-solid fa-arrow-right" className="text-[11px] opacity-50 transition-opacity group-hover:opacity-100" />
                 </a>
               </li>
             ))}
@@ -54,7 +54,7 @@ export default function ContactSection() {
           </p>
         </div>
 
-        <div className="p-7 md:p-10">
+        <div className="contact-form-panel min-w-0 p-7 md:p-10">
           <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-[var(--muted)]">Send a message</p>
           <div className="mt-5">
             <ContactFormClient />

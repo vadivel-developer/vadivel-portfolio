@@ -1,13 +1,13 @@
 import { skillGroups } from "./skillGroups";
-export const siteUrl = "https://vadivel-portfolio.vercel.app";
+export const siteUrl = "https://portfolio.vadivelweb.workers.dev";
 
 export const profile = {
   name: "Vadivel T",
-  role: "WordPress & HubSpot Developer",
+  role: "Web Developer | WordPress, HubSpot CMS & Next.js",
   headline:
-    "Next.js & React | WordPress & PHP | HubSpot CMS & HubL | AI-Assisted Development with Claude CLI & MCP | RAG & LLM Applications | Core Web Vitals & Technical SEO | Docker & Linux",
+    "Web development, CMS engineering and AI-assisted workflows | Next.js & React | WordPress & PHP | HubSpot CMS & HubL | Performance & Technical SEO",
   summary:
-    "Web developer with 5+ years of experience building responsive, high-performance websites and web applications with a focus on clean development, scalability, SEO, performance and user experience. Core experience in Next.js, React, JavaScript, WordPress, PHP and HubSpot CMS, plus MCP servers built with Python and FastAPI and AI-assisted development workflows using Claude CLI.",
+    "I build responsive, maintainable websites and web applications with 5+ years of hands-on experience. My core work spans Next.js and React, WordPress and PHP, and HubSpot CMS. I combine accessibility, performance and technical SEO with practical automation, Python/FastAPI MCP servers and AI-assisted development workflows.",
 
   phone: "+91 9363637726",
   whatsapp: "+91 9363637726",
@@ -24,8 +24,8 @@ export const projects = [
     tag: "WordPress Development",
     tags: ["WordPress", "PHP", "ACF",],
     image:
-      "/images/projects/wordpress-development-projects.webp",
-    desc: "Worked on 50+ WordPress projects across custom ACF theme development, custom plugin creation, WooCommerce setup, website speed optimization, SEO audit fixing, and performance-focused website improvements.",
+      "/images/projects/cover-wordpress-development-projects.svg",
+    desc: "Built and maintained 50+ WordPress projects, from custom ACF themes and plugins to WooCommerce stores, performance improvements and technical SEO fixes.",
     outcome:
       "Delivered responsive, SEO-friendly, admin-friendly, and performance-focused WordPress websites.",
     technologies: [
@@ -164,8 +164,8 @@ export const projects = [
     tag: "Workflow Automation",
     tags: ["n8n", "PHP", "REST API", "WordPress API"],
     image:
-      "/images/projects/n8n-workflow-automation.webp",
-    desc: "Built n8n and PHP-based automation workflows for automatic blog publishing, Yoast SEO metadata updates, and email sending to reduce manual work and improve process efficiency.",
+      "/images/projects/cover-n8n-workflow-automation.svg",
+    desc: "Connected publishing, SEO metadata and email workflows using n8n, PHP and REST APIs, reducing repetitive manual steps in content operations.",
     outcome:
       "Reduced repeated manual work in blog publishing, SEO metadata updates, and email communication workflows.",
     technologies: [
@@ -232,8 +232,8 @@ export const projects = [
     tag: "AI Integration",
     tags: ["Python", "FastAPI", "MCP Server"],
     image:
-      "/images/projects/mcp-server-using-fastapi.webp",
-    desc: "Developed a custom MCP server using Python and FastAPI to connect website data with Claude and ChatGPT for AI-assisted development and tool integration.",
+      "/images/projects/cover-mcp-server-using-fastapi.svg",
+    desc: "Created a Python/FastAPI Model Context Protocol (MCP) server to expose selected website data and tools to AI assistants, enabling more controlled AI-assisted development.",
     outcome:
       "Created a controlled AI integration layer that connects selected website data and custom tools with AI assistants.",
     technologies: [
@@ -298,8 +298,8 @@ export const projects = [
     tag: "Frontend Development",
     tags: ["Next.js", "React", "Tailwind CSS", "Vibe Coding"],
     image:
-      "/images/projects/nextjs-website-development.webp",
-    desc: "Built a modern Next.js portfolio website using React, Tailwind CSS, and AI-assisted vibe coding to showcase skills, experience, projects, blogs, and contact details in a clean and responsive layout.",
+      "/images/projects/cover-nextjs-website-development.svg",
+    desc: "Designed and developed this responsive Next.js portfolio using React and Tailwind CSS, organizing experience, technical case studies and articles into a maintainable application.",
     outcome:
       "Created a responsive, fast-loading, and professional portfolio website with clean UI, smooth navigation, and scalable frontend structure.",
     technologies: [
@@ -369,8 +369,8 @@ export const projects = [
     tag: "PHP Development",
     tags: ["PHP", "MySQL", "Admin Panel", "Bootstrap"],
     image:
-      "/images/projects/dynamic-website-php-mysql.webp",
-    desc: "Built a dynamic PHP and MySQL website with admin panel, database integration, form handling, and responsive frontend layouts.",
+      "/images/projects/cover-dynamic-website-using-php-mysql.svg",
+    desc: "Developed database-driven websites with PHP and MySQL, including admin content controls, form handling and responsive frontend layouts.",
     outcome:
       "Created a database-driven website with backend content control, secure form handling, and responsive frontend pages.",
     technologies: [
@@ -434,8 +434,8 @@ export const projects = [
     slug: "hubspot-development-project",
     tag: "HubSpot Development",
     tags: ["HubSpot CMS", "HubL", "Modules", "AI-assisted"],
-    image: "/images/projects/wordpress-development-projects.webp",
-    desc: "Built HubSpot CMS themes and pages with custom HubL modules, reusable components and responsive landing pages, and explored an AI-assisted workflow using HubSpot MCP with Claude CLI for theme and page development.",
+    image: "/images/projects/cover-hubspot-development-project.svg",
+    desc: "Built reusable HubSpot CMS themes, custom HubL modules and responsive landing pages; explored HubSpot MCP and Claude CLI to streamline theme development.",
     outcome:
       "Reusable, responsive HubSpot pages and modules, developed faster with an AI-assisted HubSpot MCP and Claude CLI workflow.",
     technologies: [
@@ -569,6 +569,94 @@ export const education = [
   },
 ];
 export const blogs = [
+{
+    "title": "Building Reliable MCP Tools with FastAPI",
+    "slug": "building-reliable-mcp-tools",
+    "metaTitle": "Building Reliable MCP Tools with FastAPI | Portfolio Blog",
+    "metaDescription": "Design tool interfaces that are predictable, testable and safe to use in AI-assisted workflows.",
+    "image": "/images/blogs/cover-building-reliable-mcp-tools.svg",
+    "desc": "Design tool interfaces that are predictable, testable and safe to use in AI-assisted workflows.",
+    "tag": "AI Engineering",
+    "sections": [
+      {
+        "heading": "Start with a narrow contract",
+        "paragraphs": [
+          "A reliable Model Context Protocol (MCP) tool has a clear name, purpose, input schema and predictable response. Keep tool calls small enough to test independently."
+        ]
+      },
+      {
+        "heading": "Validate requests and permissions",
+        "paragraphs": [
+          "Use typed request models, validate inputs, and keep read-only operations separate from actions that change external systems. Return explicit, actionable errors rather than hiding failures."
+        ]
+      },
+      {
+        "heading": "Test the complete workflow",
+        "paragraphs": [
+          "Test normal requests, invalid inputs, timeouts and missing permissions. Record tool execution outcomes without logging private data or credentials. Keep a human approval step for consequential actions."
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Building Fast, Animated Next.js Websites",
+    "slug": "performance-first-animated-nextjs",
+    "metaTitle": "Building Fast, Animated Next.js Websites | Portfolio Blog",
+    "metaDescription": "How to make scroll motion and cinematic interfaces work without sacrificing readability or performance.",
+    "image": "/images/blogs/cover-performance-first-animated-nextjs.svg",
+    "desc": "How to make scroll motion and cinematic interfaces work without sacrificing readability or performance.",
+    "tag": "Frontend Engineering",
+    "sections": [
+      {
+        "heading": "Content comes first",
+        "paragraphs": [
+          "A strong interface makes the essential information visible before adding effects. Design a readable layout, test keyboard navigation and then layer in motion."
+        ]
+      },
+      {
+        "heading": "Animate the right properties",
+        "paragraphs": [
+          "Prefer transform and opacity for simple transitions, keep images appropriately sized, and stop continuously running scenes when they are off-screen. Use requestAnimationFrame for canvas animation."
+        ]
+      },
+      {
+        "heading": "Verify on real devices",
+        "paragraphs": [
+          "Measure loading and interaction responsiveness on mobile and desktop. Respect reduced-motion settings and add a skip option to longer introductions. A visual effect is valuable only when it supports the user journey."
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Human Review in AI-Assisted Development",
+    "slug": "human-review-in-ai-workflows",
+    "metaTitle": "Human Review in AI-Assisted Development | Portfolio Blog",
+    "metaDescription": "A practical checklist for turning AI-generated code into changes that are ready for review.",
+    "image": "/images/blogs/cover-human-review-in-ai-workflows.svg",
+    "desc": "A practical checklist for turning AI-generated code into changes that are ready for review.",
+    "tag": "AI Workflows",
+    "sections": [
+      {
+        "heading": "Make the requirement testable",
+        "paragraphs": [
+          "Define the intended outcome, affected files and constraints before generating code. Keep a clear acceptance checklist."
+        ]
+      },
+      {
+        "heading": "Review the diff and test",
+        "paragraphs": [
+          "Inspect changes for unexpected dependencies, secrets, accessibility regressions and incomplete error handling. Run the relevant tests and reproduce important workflows in a safe environment."
+        ]
+      },
+      {
+        "heading": "Ship with a rollback plan",
+        "paragraphs": [
+          "Keep deployments reversible, document what changed and verify the live result. Human review remains especially important for decisions involving sensitive data, permissions or production systems."
+        ]
+      }
+    ]
+  },
+
   {
     title: "How AI Helps Me in Web Development",
     slug: "how-ai-helps-me-in-web-development",
@@ -576,7 +664,7 @@ export const blogs = [
     metaDescription:
       "Explore how I use AI tools like ChatGPT, Claude, MCP servers, automation, and AI-assisted coding to improve web development, testing, SEO, and productivity.",
     image:
-      "/images/blogs/how-ai-helps-me-in-web-development.webp",
+      "/images/blogs/cover-how-ai-helps-me-in-web-development.svg",
     desc: "A practical look at how I use AI tools to improve web development, frontend coding, WordPress work, testing, SEO, automation, and productivity.",
     tag: "AI Development",
     sections: [
@@ -694,7 +782,7 @@ export const blogs = [
     metaDescription:
       "Explore how I use vibe coding tools like Figma, Stitch, Antigravity, and Lovable to plan UI ideas, build prototypes, improve frontend development, and create better web experiences.",
     image:
-      "/images/blogs/vibe-coding-for-web-development.webp",
+      "/images/blogs/cover-vibe-coding-for-web-development.svg",
     desc: "A practical look at how I use Figma, Stitch, Antigravity, and Lovable to move faster from idea to design, prototype, frontend code, and final website output.",
     tag: "Vibe Coding",
     sections: [
@@ -1007,7 +1095,7 @@ export const blogs = [
     metaDescription:
       "Learn how AI image generation helps web developers create posters, blog banners, icons, thumbnails, and website visuals faster with better creative control.",
     image:
-      "/images/blogs/ai-image-generation-for-web-development.webp",
+      "/images/blogs/cover-ai-image-generation-for-web-development.svg",
     desc: "How AI image generation helps create website visuals, blog banners, posters, icons, and creative assets faster without waiting for every small design request.",
     tag: "AI Images",
     sections: [
@@ -1432,7 +1520,7 @@ export const blogs = [
     metaDescription:
       "Learn the types of prompts used in AI workflows and how prompt engineering helps with web development, image generation, video creation, SEO, testing, and automation.",
     image:
-      "/images/blogs/prompt-engineering-for-web-development.webp",
+      "/images/blogs/cover-prompt-engineering-for-web-image-video-generation.svg",
     desc: "A practical guide to prompt engineering for web development, image generation, video creation, SEO, testing, and AI-assisted workflows.",
     tag: "Prompt Engineering",
     sections: [
@@ -1954,7 +2042,7 @@ export const blogs = [
     metaDescription:
       "Learn how I use GA4, GTM, Search Console, Clarity, Smartlook, Site24x7, Semrush, and Ahrefs to improve website speed, SEO, UX, and performance.",
     image:
-      "/images/blogs/analytics-tools-website-performance.webp",
+      "/images/blogs/cover-analytics-tools-to-improve-website-performance.svg",
     desc: "A practical look at how I use analytics, heatmaps, SEO audits, and monitoring tools to improve website speed, user experience, and technical performance.",
     tag: "Analytics",
     sections: [
@@ -2290,7 +2378,7 @@ export const blogs = [
     metaDescription:
       "Learn how Selenium MCP, Playwright MCP, and Claude can support website testing, browser automation, UI validation, form testing, and reliable frontend workflows.",
     image:
-      "/images/blogs/ai-assisted-website-testing-selenium-playwright-mcp.webp",
+      "/images/blogs/cover-ai-assisted-website-testing-selenium-playwright-mcp.svg",
     desc: "How I use MCP-based browser automation with Selenium, Playwright, and Claude to test UI flows, forms, navigation, and website functionality.",
     tag: "Testing",
     sections: [
@@ -2705,7 +2793,7 @@ export const blogs = [
     metaDescription:
       "Learn website hosting from domains, DNS, GoDaddy, cPanel, Hostinger, MilesWeb, Linux VPS, Docker, KVM, cloud hosting, SSL, deployment, security, and monitoring.",
     image:
-      "/images/blogs/website-hosting-explained.webp",
+      "/images/blogs/cover-website-hosting-explained-for-web-developers.svg",
     desc: "A complete hosting guide covering domains, DNS, cPanel, cloud hosting, Linux VPS, Docker, KVM, SSL, backups, monitoring, and website deployment.",
     tag: "Hosting",
     sections: [
@@ -3316,7 +3404,7 @@ export const blogs = [
     metaDescription:
       "Learn how web developers can use AI safely by preventing prompt injection, data leakage, insecure API access, unsafe automation, and AI workflow risks.",
     image:
-      "/images/blogs/ai-security-for-web-developers.webp",
+      "/images/blogs/cover-ai-security-for-web-developers.svg",
     desc: "A practical guide to AI security for web developers, covering prompt injection, API safety, MCP security, automation risks, data protection, and secure AI workflows.",
     tag: "AI Security",
     sections: [

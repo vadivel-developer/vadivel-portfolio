@@ -1,0 +1,7 @@
+"use client";
+import {useState} from "react";
+import Link from "next/link";
+import Image from "next/image";
+import {projects,profile} from "../data/portfolio";
+const evidence= ["mcp-server-using-fastapi","n8n-workflow-automation","nextjs-website-development"].flatMap(slug=>projects.filter(p=>p.slug===slug));
+export default function ProjectEvidence(){const [index,setIndex]=useState(0);const item=evidence[index];if(!item)return null;const move=(n:number)=>setIndex((i)=>(i+n+evidence.length)%evidence.length);return <div className="evidence-slider" aria-label="Demonstrated project contributions"><div className="evidence-slide" key={item.slug}><div className="evidence-image"><Image src={item.image} alt={item.title+" project illustration"} fill sizes="(min-width:900px) 380px, 90vw"/></div><div className="evidence-copy"><small>PROJECT EVIDENCE / {String(index+1).padStart(2,"0")}</small><h3>{item.title}</h3><p>{item.outcome}</p><Link href={"/projects/"+item.slug}>View case study</Link></div></div><div className="evidence-navigation"><button type="button" onClick={()=>move(-1)} aria-label="Previous project">Previous</button><span aria-live="polite">{index+1} / {evidence.length}</span><button type="button" onClick={()=>move(1)} aria-label="Next project">Next</button></div><p className="evidence-note">These are portfolio project outcomes, not third-party testimonials. <a href={profile.linkedin} target="_blank" rel="noreferrer">Professional recommendations are welcome on LinkedIn.</a></p></div>}

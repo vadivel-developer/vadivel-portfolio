@@ -113,14 +113,14 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
     : [];
 
   return (
-    <main className="min-h-screen text-[var(--text)]">
+    <main className="blog-article-page min-h-screen text-[var(--text)]">
       <article className="py-8 md:py-10">
         <div className="container-inner w-full">
-          <div className="card-premium w-full min-w-0 overflow-hidden rounded-[1.5rem] border border-[var(--border)] bg-[var(--card)] shadow-sm">
+          <div className="article-shell card-premium w-full min-w-0 overflow-hidden rounded-[1.5rem] border border-[var(--border)] bg-[var(--card)] shadow-sm">
             {/* Compact header */}
-            <div className="w-full min-w-0 border-b border-[var(--border)] bg-gradient-to-br from-[var(--accent-soft)] to-[var(--bg-soft)] px-5 py-6 sm:px-6 md:px-8 md:py-7">
+            <div className="article-header w-full min-w-0 border-b border-[var(--border)] px-5 py-6 sm:px-6 md:px-8 md:py-7"><Link href="/blogs" className="article-back-link">All articles</Link>
               {blog.tag && (
-                <span className="inline-flex rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-[var(--accent)] shadow-sm sm:text-xs">
+                <span className="article-category">
                   {blog.tag}
                 </span>
               )}
@@ -135,7 +135,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
             </div>
 
             {/* Blog Content */}
-            <div className="w-full min-w-0 max-w-full overflow-hidden p-5 sm:p-6 md:p-8">
+            <div className="article-body w-full min-w-0 max-w-full overflow-hidden p-5 sm:p-6 md:p-8">
               {sections.length > 0 && (
                 <div className="grid w-full min-w-0 max-w-full gap-9">
                   {sections.map((section, index) => {
@@ -268,37 +268,12 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                 </div>
               )}
 
-              <div className="mt-10 border-t border-[var(--border)] pt-7 md:mt-12 md:pt-8">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                  {prevBlog ? (
-                    <Link
-                      href={`/blogs/${prevBlog.slug}`}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] px-5 py-2.5 text-sm font-semibold text-[var(--accent)] shadow-sm transition hover:gap-3 hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] sm:w-fit"
-                    >
-                      <Icon name="fa-solid fa-arrow-left" className="text-xs" />
-                      Back Blog
-                    </Link>
-                  ) : (
-                    <Link
-                      href="/blogs"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] px-5 py-2.5 text-sm font-semibold text-[var(--accent)] shadow-sm transition hover:gap-3 hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] sm:w-fit"
-                    >
-                      <Icon name="fa-solid fa-arrow-left" className="text-xs" />
-                      Back to Blogs
-                    </Link>
-                  )}
-
-                  {nextBlog && (
-                    <Link
-                      href={`/blogs/${nextBlog.slug}`}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:gap-3 hover:opacity-90 sm:w-fit"
-                    >
-                      Next Blog
-                      <Icon name="fa-solid fa-arrow-right" className="text-xs" />
-                    </Link>
-                  )}
+              <nav className="article-navigation" aria-label="Article navigation">
+                <div className="article-nav-grid">
+                  {prevBlog ? <Link href={"/blogs/"+prevBlog.slug} className="article-nav-card"><span>Previous article</span><strong>{prevBlog.title}</strong></Link> : <Link href="/blogs" className="article-nav-card"><span>Back to journal</span><strong>Browse all articles</strong></Link>}
+                  {nextBlog && <Link href={"/blogs/"+nextBlog.slug} className="article-nav-card article-nav-next"><span>Next article</span><strong>{nextBlog.title}</strong></Link>}
                 </div>
-              </div>
+              </nav>
             </div>
           </div>
         </div>

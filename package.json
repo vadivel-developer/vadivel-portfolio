@@ -1,5 +1,5 @@
 {
-  "name": "vadivel-portfolio",
+  "name": "portfolio",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -12,21 +12,23 @@
     "@fortawesome/fontawesome-free": "^6.7.2",
     "googleapis": "^172.0.0",
     "motion": "^14.14.0",
-    "next": "15.3.8",
-    "nodemailer": "^6.10.1",
+    "next": "15.5.31",
     "react": "19.0.0",
     "react-dom": "19.0.0"
   },
   "devDependencies": {
     "@types/node": "^22",
-    "@types/nodemailer": "^6.4.17",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "autoprefixer": "^10.4.21",
     "eslint": "^9",
-    "eslint-config-next": "15.3.4",
-    "postcss": "^8.5.6",
+    "eslint-config-next": "15.5.31",
+    "postcss": "8.5.35",
     "tailwindcss": "^3.4.17",
     "typescript": "^5"
+  },
+  "overrides": {
+    "postcss": "8.5.35",
+    "brace-expansion@1": "1.1.22"
   }
 }

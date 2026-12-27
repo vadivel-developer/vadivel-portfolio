@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const siteUrl = "https://vadivel-portfolio.vercel.app";
+import { siteUrl, projects, blogs } from "./data/portfolio";
 
 const staticRoutes = [
   "/experience",
@@ -11,24 +11,9 @@ const staticRoutes = [
   "/contact",
 ];
 
-const projectSlugs = [
-  "wordpress-development-projects",
-  "n8n-workflow-automation",
-  "mcp-server-using-fastapi",
-  "nextjs-website-development",
-  "dynamic-website-using-php-mysql",
-];
+const projectSlugs = projects.map(project => project.slug);
 
-const blogSlugs = [
-  "how-ai-helps-me-in-web-development",
-  "vibe-coding-for-web-development",
-  "ai-image-generation-for-web-development",
-  "prompt-engineering-for-web-image-video-generation",
-  "analytics-tools-to-improve-website-performance",
-  "ai-assisted-website-testing-selenium-playwright-mcp",
-  "website-hosting-explained-for-web-developers",
-  "ai-security-for-web-developers",
-];
+const blogSlugs = blogs.map(blog => blog.slug);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
